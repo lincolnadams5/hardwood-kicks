@@ -64,7 +64,8 @@ jobs:
           echo "table=$(get TableName)"         >> "$GITHUB_OUTPUT"
 
       - name: Write front-end config
-        run: echo "window.APP_CONFIG = { apiUrl: '${{ steps.out.outputs.api }}' };" > frontend/config.js
+        run: |
+          echo "window.APP_CONFIG = { apiUrl: '${{ steps.out.outputs.api }}' };" > frontend/config.js
 
       - name: Upload page and images to S3
         run: aws s3 sync frontend "s3://${{ steps.out.outputs.bucket }}" --delete

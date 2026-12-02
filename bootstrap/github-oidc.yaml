@@ -10,6 +10,14 @@ Parameters:
   RepoName:
     Type: String
     Default: hardwood-kicks
+  GitHubOwnerId:
+    Type: String
+    Default: "153785479"
+    Description: Numeric GitHub account id (GitHub now embeds owner@id/repo@id in the OIDC sub claim)
+  RepoId:
+    Type: String
+    Default: "1481366462"
+    Description: Numeric GitHub repository id
   CreateOidcProvider:
     Type: String
     AllowedValues: ["true", "false"]
@@ -46,7 +54,11 @@ Resources:
               StringEquals:
                 token.actions.githubusercontent.com:aud: sts.amazonaws.com
               StringLike:
-                token.actions.githubusercontent.com:sub: !Sub "repo:${GitHubOwner}/${RepoName}:ref:refs/heads/main"
+                token.actions.githubusercontent.com:sub:
+                  # new GitHub format pins immutable ids, so a renamed/re-registered account can't impersonate this repo
+                  - !Sub "repo:${GitHubOwner}@${GitHubOwnerId}/${RepoName}@${RepoId}:ref:refs/heads/main"
+                  # legacy format, kept for compatibility
+                  - !Sub "repo:${GitHubOwner}/${RepoName}:ref:refs/heads/main"
       # Prototype shortcut: SAM creates IAM roles, CloudFront, etc., so it needs broad rights.
       # The trust policy above limits WHO can use it to this repo's main branch.
       ManagedPolicyArns:

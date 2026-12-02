@@ -1,0 +1,5 @@
+*.docx
+.aws-sam/
+__pycache__/
+.DS_Store
+frontend/config.js

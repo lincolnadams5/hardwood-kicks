@@ -1,0 +1,83 @@
+name: Deploy Hardwood Kicks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write # needed to request the OIDC token for AWS
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: us-east-1
+  STACK_NAME: la-sneakers
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: aws-actions/setup-sam@v2
+        with:
+          use-installer: true
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Validate template
+        run: sam validate --lint
+
+      - name: Build
+        run: sam build
+
+      - name: Deploy infrastructure (S3, CloudFront, API Gateway, Lambda, DynamoDB)
+        run: |
+          sam deploy \
+            --stack-name "$STACK_NAME" \
+            --region "$AWS_REGION" \
+            --resolve-s3 \
+            --capabilities CAPABILITY_IAM \
+            --no-confirm-changeset \
+            --no-fail-on-empty-changeset
+
+      - name: Read stack outputs
+        id: out
+        run: |
+          get() { aws cloudformation describe-stacks --stack-name "$STACK_NAME" \
+            --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text; }
+          echo "api=$(get ApiUrl)"              >> "$GITHUB_OUTPUT"
+          echo "bucket=$(get BucketName)"       >> "$GITHUB_OUTPUT"
+          echo "dist=$(get DistributionId)"     >> "$GITHUB_OUTPUT"
+          echo "domain=$(get DistributionDomain)" >> "$GITHUB_OUTPUT"
+          echo "table=$(get TableName)"         >> "$GITHUB_OUTPUT"
+
+      - name: Write front-end config
+        run: echo "window.APP_CONFIG = { apiUrl: '${{ steps.out.outputs.api }}' };" > frontend/config.js
+
+      - name: Upload page and images to S3
+        run: aws s3 sync frontend "s3://${{ steps.out.outputs.bucket }}" --delete
+
+      - name: Seed DynamoDB
+        run: |
+          pip install --quiet boto3
+          python scripts/seed.py "${{ steps.out.outputs.table }}" "https://${{ steps.out.outputs.domain }}"
+
+      - name: Invalidate CloudFront cache
+        run: aws cloudfront create-invalidation --distribution-id "${{ steps.out.outputs.dist }}" --paths "/*"
+
+      - name: Smoke test
+        run: |
+          curl -fsS "${{ steps.out.outputs.api }}/items?store=provo" | python -m json.tool | head -20
+          echo "Live: https://${{ steps.out.outputs.domain }}/index.html?store=provo" >> "$GITHUB_STEP_SUMMARY"

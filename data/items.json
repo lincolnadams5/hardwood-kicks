@@ -1,0 +1,211 @@
+{
+  "stores": [
+    {
+      "storeId": "provo",
+      "name": "Hardwood Kicks Provo",
+      "city": "Provo, UT"
+    },
+    {
+      "storeId": "slc",
+      "name": "Hardwood Kicks Salt Lake",
+      "city": "Salt Lake City, UT"
+    },
+    {
+      "storeId": "stgeorge",
+      "name": "Hardwood Kicks St. George",
+      "city": "St. George, UT"
+    }
+  ],
+  "items": [
+    {
+      "storeId": "provo",
+      "slug": "fastbreak-low",
+      "name": "Fastbreak Low",
+      "cut": "Low",
+      "colorway": "White / Royal",
+      "price": 110,
+      "rating": 4.6,
+      "stock": 18
+    },
+    {
+      "storeId": "provo",
+      "slug": "court-vision-hi",
+      "name": "Court Vision Hi",
+      "cut": "High",
+      "colorway": "Black / Fire Red",
+      "price": 165,
+      "rating": 4.8,
+      "stock": 6
+    },
+    {
+      "storeId": "provo",
+      "slug": "skyhook-mid",
+      "name": "Skyhook Mid",
+      "cut": "Mid",
+      "colorway": "Purple / Gold",
+      "price": 140,
+      "rating": 4.4,
+      "stock": 11
+    },
+    {
+      "storeId": "provo",
+      "slug": "baseline-elite",
+      "name": "Baseline Elite",
+      "cut": "Mid",
+      "colorway": "Navy / White",
+      "price": 125,
+      "rating": 4.3,
+      "stock": 22
+    },
+    {
+      "storeId": "provo",
+      "slug": "triple-double",
+      "name": "Triple Double",
+      "cut": "Mid",
+      "colorway": "Forest / White",
+      "price": 135,
+      "rating": 4.5,
+      "stock": 9
+    },
+    {
+      "storeId": "provo",
+      "slug": "buzzer-beater",
+      "name": "Buzzer Beater",
+      "cut": "High",
+      "colorway": "White / Metallic Gold",
+      "price": 180,
+      "rating": 4.9,
+      "stock": 3
+    },
+    {
+      "storeId": "provo",
+      "slug": "pick-and-roll-2",
+      "name": "Pick & Roll 2",
+      "cut": "Low",
+      "colorway": "Teal / Bone",
+      "price": 95,
+      "rating": 4.1,
+      "stock": 14
+    },
+    {
+      "storeId": "slc",
+      "slug": "court-vision-hi",
+      "name": "Court Vision Hi",
+      "cut": "High",
+      "colorway": "Black / Fire Red",
+      "price": 170,
+      "rating": 4.8,
+      "stock": 12
+    },
+    {
+      "storeId": "slc",
+      "slug": "glass-cleaner",
+      "name": "Glass Cleaner",
+      "cut": "High",
+      "colorway": "Black / Court Orange",
+      "price": 150,
+      "rating": 4.7,
+      "stock": 8
+    },
+    {
+      "storeId": "slc",
+      "slug": "euro-step-lite",
+      "name": "Euro Step Lite",
+      "cut": "Low",
+      "colorway": "Volt / Cool Grey",
+      "price": 105,
+      "rating": 4.2,
+      "stock": 20
+    },
+    {
+      "storeId": "slc",
+      "slug": "crossover-knit",
+      "name": "Crossover Knit",
+      "cut": "Low",
+      "colorway": "Triple Black / Red",
+      "price": 120,
+      "rating": 4.6,
+      "stock": 15
+    },
+    {
+      "storeId": "slc",
+      "slug": "full-court-press",
+      "name": "Full Court Press",
+      "cut": "Mid",
+      "colorway": "Wolf Grey / Crimson",
+      "price": 130,
+      "rating": 4.4,
+      "stock": 10
+    },
+    {
+      "storeId": "slc",
+      "slug": "alley-oop-hi",
+      "name": "Alley Oop Hi",
+      "cut": "High",
+      "colorway": "Sunset / Pink",
+      "price": 155,
+      "rating": 4.5,
+      "stock": 5
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "fastbreak-low",
+      "name": "Fastbreak Low",
+      "cut": "Low",
+      "colorway": "White / Royal",
+      "price": 105,
+      "rating": 4.6,
+      "stock": 25
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "alley-oop-hi",
+      "name": "Alley Oop Hi",
+      "cut": "High",
+      "colorway": "Sunset / Pink",
+      "price": 150,
+      "rating": 4.5,
+      "stock": 7
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "pick-and-roll-2",
+      "name": "Pick & Roll 2",
+      "cut": "Low",
+      "colorway": "Teal / Bone",
+      "price": 90,
+      "rating": 4.1,
+      "stock": 30
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "euro-step-lite",
+      "name": "Euro Step Lite",
+      "cut": "Low",
+      "colorway": "Volt / Cool Grey",
+      "price": 100,
+      "rating": 4.2,
+      "stock": 16
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "skyhook-mid",
+      "name": "Skyhook Mid",
+      "cut": "Mid",
+      "colorway": "Purple / Gold",
+      "price": 135,
+      "rating": 4.4,
+      "stock": 4
+    },
+    {
+      "storeId": "stgeorge",
+      "slug": "glass-cleaner",
+      "name": "Glass Cleaner",
+      "cut": "High",
+      "colorway": "Black / Court Orange",
+      "price": 145,
+      "rating": 4.7,
+      "stock": 0
+    }
+  ]
+}
